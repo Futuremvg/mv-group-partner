@@ -193,6 +193,33 @@
     display:flex;align-items:center;justify-content:center;gap:6px;
     font-size:13px;color:var(--gold-light);font-weight:600;margin-top:14px;
   }
+  .cta-signup-btn{
+    display:inline-block;
+    margin-top:10px;
+    background:var(--gold);
+    color:var(--navy-dark);
+    font-weight:800;
+    font-size:14.5px;
+    text-decoration:none;
+    padding:13px 26px;
+    border-radius:9px;
+    letter-spacing:.2px;
+  }
+  .cta-signup-btn:active{opacity:.85;}
+  .cta-learn-btn{
+    display:inline-block;
+    margin-top:16px;
+    background:transparent;
+    color:var(--white);
+    font-weight:700;
+    font-size:13.5px;
+    text-decoration:none;
+    padding:11px 22px;
+    border-radius:9px;
+    border:1.5px solid rgba(255,255,255,.35);
+    letter-spacing:.2px;
+  }
+  .cta-learn-btn:active{opacity:.8;}
 
   /* Nav */
   .nav-bar{
@@ -412,6 +439,8 @@
     <div class="cta-box">
       <h3 data-i18n="s6.ctatitle"></h3>
       <p data-i18n="s6.ctap"></p>
+      <a class="cta-learn-btn" href="https://mvgroupcontracting.com" target="_blank" rel="noopener" data-i18n="s6.ctalearn"></a><br>
+      <a class="cta-signup-btn" href="https://portal.mvgroupcontracting.com/partner-signup" target="_blank" rel="noopener" data-i18n="s6.ctabtn"></a>
       <div class="contact-line">✉️ mvgroup.info2023@gmail.com</div>
       <div class="contact-line">📞 +1 647-444-1413</div>
     </div>
@@ -498,6 +527,8 @@ const I18N = {
     "s6.li3":"You track everything from your own dashboard, any time",
     "s6.ctatitle":"Let's talk?",
     "s6.ctap":"15 minutes is enough to activate your code and show you the live dashboard.",
+    "s6.ctabtn":"Get my partner code →",
+    "s6.ctalearn":"Understand the project first",
   },
   pt: {
     "nav.back":"Voltar",
@@ -571,6 +602,8 @@ const I18N = {
     "s6.li3":"Você acompanha tudo pelo seu painel, a qualquer hora",
     "s6.ctatitle":"Bora conversar?",
     "s6.ctap":"15 minutos é suficiente pra ativar seu código e te mostrar o painel ao vivo.",
+    "s6.ctabtn":"Quero meu código de parceiro →",
+    "s6.ctalearn":"Entenda o projeto primeiro",
   }
 };
 
