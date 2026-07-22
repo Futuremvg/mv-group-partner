@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Um ponto de partida mais claro para proprietários, compradores e investidores que avaliam potencial de moradia adicional.">
+  <title>Entenda o Plano de Aquisição de Propriedade e ARU | MV Group Contracting</title>
+  <style>
+    :root {
+      --navy:#0F1E35; --charcoal:#0C1422; --gold:#C9A84C; --gold-pale:#F5EDDB;
+      --ink:#182235; --muted:#536174; --pale:#F4F5F3; --line:#D9DEE5;
+      --green:#376B52; --blue:#2C5B89; --white:#fff;
+    }
+    * { box-sizing:border-box; }
+    html { background:var(--pale); }
+    body {
+      margin:0; min-width:0; color:var(--ink); background:var(--pale);
+      font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      font-size:17px; line-height:1.58;
+    }
+    a { color:inherit; }
+    .page {
+      width:min(100%,760px); margin:0 auto; padding:
+        max(20px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px))
+        max(32px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));
+    }
+    .masthead { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+    .masthead img { display:block; width:154px; max-width:55%; height:auto; }
+    .masthead span { color:var(--muted); font-size:12px; font-weight:800; letter-spacing:.08em; text-align:right; text-transform:uppercase; }
+    .hero { background:var(--navy); color:var(--white); border-radius:22px; padding:clamp(24px,7vw,48px); box-shadow:0 14px 32px rgba(15,30,53,.18); }
+    .eyebrow { margin:0 0 13px; color:#E5D09A; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { margin-bottom:14px; font-size:clamp(31px,8.8vw,49px); line-height:1.08; letter-spacing:-.035em; }
+    h2 { margin-bottom:14px; color:var(--navy); font-size:clamp(25px,6.5vw,34px); line-height:1.17; letter-spacing:-.025em; }
+    h3 { margin-bottom:5px; color:var(--navy); font-size:18px; line-height:1.24; }
+    p { margin-bottom:0; }
+    .hero .lede { color:#E3EAF4; font-size:clamp(18px,4.8vw,21px); line-height:1.48; }
+    .facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:24px; }
+    .fact { min-width:0; border:1px solid rgba(255,255,255,.22); border-radius:13px; padding:14px; background:rgba(255,255,255,.06); }
+    .fact strong { display:block; color:#E5D09A; font-size:13px; letter-spacing:.05em; text-transform:uppercase; }
+    .fact span { display:block; margin-top:5px; color:var(--white); font-size:15px; line-height:1.42; }
+    section { margin-top:28px; }
+    .intro { border-left:4px solid var(--gold); padding:2px 0 2px 16px; }
+    .intro h2 { margin-bottom:8px; }
+    .detail-list,.workflow { display:grid; gap:12px; padding:0; margin:16px 0 0; list-style:none; }
+    .detail-list li,.workflow li { display:grid; grid-template-columns:40px minmax(0,1fr); gap:13px; align-items:start; padding:16px; border:1px solid var(--line); border-radius:15px; background:var(--white); }
+    .item-number,.step-number { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; color:var(--navy); background:var(--gold-pale); font-size:13px; font-weight:850; letter-spacing:.04em; }
+    .workflow .step-number { color:var(--white); background:var(--navy); }
+    .detail-list p,.workflow p,.truth p { color:var(--muted); font-size:15px; line-height:1.48; }
+    .truth-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .truth { min-width:0; padding:17px; border-radius:15px; background:var(--white); border:1px solid var(--line); border-top:5px solid var(--muted); }
+    .truth-1 { border-top-color:var(--green); } .truth-2 { border-top-color:var(--gold); }
+    .truth-3 { border-top-color:var(--blue); } .truth-4 { border-top-color:var(--muted); }
+    .truth h3 { font-size:17px; }
+    .study-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .study-card { min-width:0; padding:18px; border-radius:15px; background:var(--white); border:1px solid var(--line); }
+    .study-card.is-not { border-color:#E7CFC6; background:#FFF8F5; }
+    .callout { padding:20px; border-radius:16px; background:var(--gold-pale); }
+    .callout.dark { color:var(--white); background:var(--navy); }
+    .callout.dark h2,.callout.dark h3 { color:var(--white); }
+    .callout.dark p { color:#E3EAF4; }
+    .callout.limits { border:1px solid #E7CFC6; background:#FFF5F0; }
+    .download { margin-top:28px; padding:22px; border-radius:18px; color:var(--white); background:var(--charcoal); text-align:center; }
+    .download h2 { color:var(--white); font-size:24px; }
+    .download p { color:#D6DFEC; font-size:15px; }
+    .download a { display:inline-flex; align-items:center; justify-content:center; min-height:48px; width:min(100%,360px); margin-top:16px; padding:12px 18px; border-radius:10px; color:var(--navy); background:var(--gold); font-weight:850; text-decoration:none; }
+    .footnote { margin:18px 0 0; color:var(--muted); font-size:13px; text-align:center; }
+    :where(a):focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
+    @media (max-width:440px) {
+      body { font-size:16px; }
+      .masthead { align-items:flex-start; gap:12px; }
+      .masthead span { font-size:10px; }
+      .facts,.truth-grid,.study-grid { grid-template-columns:1fr; }
+      .hero { border-radius:18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <img src="mv-logo.png" alt="MV Group Contracting">
+      <span>MV GROUP CONTRACTING · INTELIGÊNCIA IMOBILIÁRIA</span>
+    </header>
+
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">MV GROUP CONTRACTING  |  INTELIGENCIA IMOBILIARIA</p>
+      <h1 id="title">Entenda o Plano de Aquisição de Propriedade e ARU</h1>
+      <p class="lede">Um ponto de partida mais claro para proprietários, compradores e investidores que avaliam potencial de moradia adicional.</p>
+      <p class="lede" style="margin-top:16px">Antes que uma decisão sobre o imóvel vire projeto, permissões ou obra, transformamos o endereço e seus objetivos em perguntas, opções e estimativas de planejamento.</p>
+      <div class="facts" aria-label="Detalhes do estudo">
+        <div class="fact"><strong>Detalhes do estudo</strong><span>Valor do estudo: CAD $500 + HST aplicável</span></div>
+        <div class="fact"><strong>Entrega</strong><span>Previsão de entrega em até 7 dias úteis após pagamento conciliado e intake completo e utilizável.</span></div>
+      </div>
+    </section>
+
+    <section class="intro" aria-labelledby="aru-title">
+      <h2 id="aru-title">O que é uma ARU?</h2>
+      <h3>Unidade Residencial Adicional</h3>
+      <p>Uma ARU é uma possível moradia adicional dentro ou ao lado de um imóvel - por exemplo, uma suíte no basement, garden suite ou conversão. O que é possível depende do município, zoning, condições do lote, acesso, infraestrutura e aprovações aplicáveis.</p>
+    </section>
+
+    <section aria-labelledby="helps-title">
+      <h2 id="helps-title">O que o estudo ajuda você a decidir</h2>
+      <ol class="detail-list"><li><span class="item-number">01</span><div><h3>Perguntas municipais e do imóvel</h3><p>O que precisa ser confirmado neste endereço antes de confiar em uma premissa.</p></div></li><li><span class="item-number">02</span><div><h3>Caminhos para comparar</h3><p>Quais 2-3 opções de desenvolvimento fazem sentido comparar em nível de planejamento.</p></div></li><li><span class="item-number">03</span><div><h3>Estimativas de planejamento</h3><p>Faixas indicativas de custo, aluguel e Retorno sobre Custo (Ano 1), sempre ligadas a premissas.</p></div></li><li><span class="item-number">04</span><div><h3>Contexto de financiamento e programas</h3><p>Alternativas e programas atuais, identificados por fonte, data e status.</p></div></li><li><span class="item-number">05</span><div><h3>Próximo passo prático</h3><p>Riscos, questões de permissões e trabalho necessário antes de projeto ou obra.</p></div></li></ol>
+    </section>
+
+    <section aria-labelledby="truth-title">
+      <h2 id="truth-title">Como ler as informações</h2>
+      <div class="truth-grid"><article class="truth truth-1"><h3>Verificado</h3><p>Sustentado por fonte datada ou checagem concluída.</p></article><article class="truth truth-2"><h3>Estimativa</h3><p>Número de planejamento, não orçamento aprovado nem resultado garantido.</p></article><article class="truth truth-3"><h3>Informação do cliente</h3><p>Fornecida por você e ainda sujeita a confirmação.</p></article><article class="truth truth-4"><h3>Requer confirmação</h3><p>Informação importante que não podemos deduzir com responsabilidade.</p></article></div>
+    </section>
+
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Como trabalhamos</h2>
+      <ol class="workflow"><li><span class="step-number">01</span><div><h3>Intake completo</h3><p>Seu endereço, objetivos e contexto disponível do imóvel.</p></div></li><li><span class="step-number">02</span><div><h3>Pesquisa por endereço</h3><p>Questões municipais, do lote e de mercado verificadas na data do estudo.</p></div></li><li><span class="step-number">03</span><div><h3>Opções e estimativas</h3><p>Cenários claros, premissas, riscos e pontos de decisão.</p></div></li><li><span class="step-number">04</span><div><h3>Revisão da MV Group</h3><p>Uma pessoa revisa o rascunho antes de qualquer compartilhamento.</p></div></li><li><span class="step-number">05</span><div><h3>PDF + portal privado</h3><p>Estudo revisado e visão segura do projeto para a próxima conversa.</p></div></li></ol>
+    </section>
+
+    <section aria-labelledby="fit-title">
+      <h2 id="fit-title">Onde o estudo se encaixa</h2>
+      <div class="study-grid">
+        <article class="study-card"><h3>O estudo é</h3><p>Uma ferramenta de planejamento e decisão específica para o imóvel. Ajuda a organizar perguntas, escolhas e evidências antes de assumir um caminho.</p></article>
+        <article class="study-card is-not"><h3>O estudo não é</h3><p>Aprovação de permit ou financiamento, appraisal, inspeção, projeto arquitetônico ou de engenharia, orientação jurídica ou fiscal, nem orçamento fixo de construção.</p></article>
+      </div>
+    </section>
+
+    <section class="callout" aria-labelledby="service-title">
+      <h2 id="service-title">Se você decidir avançar</h2>
+      <p>O estudo pode ser o ponto de partida para serviços separados de projeto, coordenação de permits, gestão de obra ou construção. Esses serviços exigem sua própria revisão, escopo, participação de profissionais e contrato.</p>
+    </section>
+
+    <section class="callout dark" aria-labelledby="partner-title">
+      <h2 id="partner-title">Para parceiros de indicação</h2>
+      <p>Seu papel é simples: apresentar a pessoa e a pergunta sobre o imóvel. A MV Group cuida da revisão técnica, da entrega e da conversa sobre os próximos passos.</p>
+    </section>
+
+    <section class="callout limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">Leia antes de tomar uma decisão</h2>
+      <p>Cada imóvel é diferente. Não prometemos aprovação municipal, elegibilidade para programas, financiamento, aluguel, valorização, retorno ou resultado de obra. As informações são verificadas para o endereço e a data do estudo e depois devem ser confirmadas com o município e profissionais licenciados adequados.</p>
+    </section>
+
+    <section class="download" aria-labelledby="download-title">
+      <h2 id="download-title">Abrir o PDF para imprimir</h2>
+      <p>O PDF é a versão deste material para imprimir.</p>
+      <a href="aru-project-explainer-pt.pdf" target="_blank" rel="noopener">Abrir o PDF para imprimir</a>
+    </section>
+
+    <p class="footnote">Visualização conceitual apenas. Não serve para permissão, construção, aprovação legal, arquitetônica ou de engenharia.</p>
+    <footer class="footnote">MV Group Contracting  |  Greater Toronto Area, Ontario  |  Material explicativo - julho de 2026</footer>
+  </main>
+</body>
+</html>

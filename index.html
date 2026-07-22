@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>MV Group — Referral Partnership</title>
 <style>
   :root{
@@ -17,24 +17,29 @@
     --green:#2f7d4f;
   }
   *{box-sizing:border-box;}
+  html{background:var(--bg);}
   body{
     margin:0;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     background:var(--bg);
     color:var(--text);
+    min-width:0;
+    overflow-x:hidden;
   }
   .deck{
+    width:min(100%,480px);
     max-width:480px;
     margin:0 auto;
     min-height:100vh;
+    min-height:100dvh;
     background:var(--white);
     box-shadow:0 0 40px rgba(0,0,0,0.08);
     position:relative;
-    overflow:hidden;
+    overflow:visible;
   }
   .topbar{
     display:flex;align-items:center;justify-content:space-between;
-    padding:16px 20px 0 20px;
+    padding:max(16px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));
   }
   .logo{
     font-weight:800;
@@ -45,6 +50,8 @@
   .logo span{color:var(--gold);}
   .lang-switch{
     display:flex;
+    min-height:44px;
+    align-items:center;
     background:var(--bg);
     border:1px solid #e6e1d6;
     border-radius:999px;
@@ -52,17 +59,19 @@
     gap:2px;
   }
   .lang-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:44px;min-height:44px;
     border:none;background:transparent;
     font-size:11px;font-weight:700;letter-spacing:.03em;
-    padding:5px 11px;border-radius:999px;
+    padding:5px 10px;border-radius:999px;
     cursor:pointer;color:var(--muted);
   }
   .lang-btn.active{background:var(--navy);color:var(--white);}
 
   .slide{
     display:none;
-    min-height:100vh;
-    padding:22px 28px 100px 28px;
+    min-height:calc(100dvh - 52px);
+    padding:22px 28px calc(112px + env(safe-area-inset-bottom,0px)) 28px;
     flex-direction:column;
     animation:fadeIn .35s ease;
   }
@@ -137,9 +146,9 @@
     margin-bottom:16px;
   }
   .dash-mock .dash-title{font-size:12px;color:var(--gold-light);font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px;}
-  .dash-table{width:100%;border-collapse:collapse;font-size:11.5px;}
-  .dash-table th{text-align:left;color:#9db0cf;font-weight:600;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,0.15);}
-  .dash-table td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .dash-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px;}
+  .dash-table th{text-align:left;color:#9db0cf;font-weight:600;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,0.15);overflow-wrap:anywhere;}
+  .dash-table td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,0.08);overflow-wrap:anywhere;}
   .badge{
     background:rgba(217,188,140,0.18);
     color:var(--gold-light);
@@ -148,9 +157,10 @@
     font-size:10.5px;
     font-weight:700;
   }
-  .dash-stats{display:flex;gap:8px;margin-top:12px;}
-  .dash-stat{flex:1;background:rgba(255,255,255,0.06);border-radius:8px;padding:8px;text-align:center;}
+  .dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;}
+  .dash-stat{min-width:0;background:rgba(255,255,255,0.06);border-radius:8px;padding:8px;text-align:center;}
   .dash-stat .n{font-size:16px;font-weight:800;color:var(--gold-light);}
+  .dash-stat .n,.dash-stat .l{overflow-wrap:anywhere;}
   .dash-stat .l{font-size:9.5px;color:#9db0cf;text-transform:uppercase;letter-spacing:.03em;}
 
   /* Calculator */
@@ -164,7 +174,8 @@
   .calc-card label{font-size:12.5px;color:var(--gold-light);font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
   input[type=range]{
     width:100%;
-    margin:12px 0 4px 0;
+    min-height:44px;
+    margin:4px 0;
     accent-color:var(--gold);
   }
   .calc-value{font-size:15px;font-weight:700;text-align:center;margin-bottom:8px;}
@@ -194,7 +205,8 @@
     font-size:13px;color:var(--gold-light);font-weight:600;margin-top:14px;
   }
   .cta-signup-btn{
-    display:inline-block;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:min(100%,300px);min-height:48px;
     margin-top:10px;
     background:var(--gold);
     color:var(--navy-dark);
@@ -207,7 +219,8 @@
   }
   .cta-signup-btn:active{opacity:.85;}
   .cta-learn-btn{
-    display:inline-block;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:min(100%,300px);min-height:44px;
     margin-top:16px;
     background:transparent;
     color:var(--white);
@@ -223,18 +236,20 @@
 
   /* Nav */
   .nav-bar{
-    position:absolute;bottom:0;left:0;right:0;
-    max-width:480px;margin:0 auto;
+    position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);
+    width:min(480px,100%);max-width:480px;margin:0 auto;
     background:var(--white);
     border-top:1px solid #eee;
-    padding:14px 20px;
+    padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
     display:flex;align-items:center;justify-content:space-between;
     gap:10px;
   }
   .dots{display:flex;gap:6px;}
-  .dot{width:7px;height:7px;border-radius:50%;background:#dcd6c9;transition:.2s;}
+  .dot{width:7px;height:7px;border-radius:50%;background:#dcd6c9;transition:.2s;pointer-events:none;}
   .dot.active{background:var(--gold);width:18px;border-radius:4px;}
   .nav-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:44px;min-height:44px;
     border:none;
     background:var(--navy);
     color:var(--white);
@@ -250,6 +265,31 @@
     border:1px solid #ddd;
   }
   .nav-btn:disabled{opacity:.3;cursor:default;}
+
+  :where(a,button,input[type=range]):focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+  }
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .slide{animation:none;}
+    .dot{transition:none;}
+  }
+  @media (max-width:359px){
+    .topbar{padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));}
+    .slide{padding:18px 20px calc(112px + env(safe-area-inset-bottom,0px));}
+    .dash-mock{padding:14px;}
+    .dash-table{font-size:10.5px;}
+    .dash-table th,.dash-table td{padding:6px 3px;}
+    .badge{display:inline-block;padding:2px 5px;font-size:9.5px;}
+    .dash-stats{gap:6px;}
+    .dash-stat{padding:8px 4px;}
+    .dash-stat .n{font-size:14px;}
+    .dash-stat .l{font-size:8.5px;letter-spacing:0;}
+  }
 
   .checklist{margin:0;padding:0;list-style:none;}
   .checklist li{
@@ -271,8 +311,8 @@
   <div class="topbar">
     <div class="logo">MV GROUP <span>CONTRACTING</span></div>
     <div class="lang-switch">
-      <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+      <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" type="button" data-lang="pt" aria-pressed="false" onclick="setLang('pt')">PT</button>
     </div>
   </div>
 
@@ -355,10 +395,12 @@
     <div class="dash-mock">
       <div class="dash-title" data-i18n="s4.dashtitle"></div>
       <table class="dash-table">
-        <tr><th data-i18n="s4.col1"></th><th data-i18n="s4.col2"></th><th data-i18n="s4.col3"></th></tr>
-        <tr><td>Sarah T.</td><td><span class="badge" data-i18n="s4.status1"></span></td><td>CA$50</td></tr>
-        <tr><td>James M.</td><td><span class="badge" data-i18n="s4.status2"></span></td><td>CA$50</td></tr>
-        <tr><td>Priya K.</td><td><span class="badge" data-i18n="s4.status3"></span></td><td>CA$300</td></tr>
+        <thead><tr><th scope="col" data-i18n="s4.col1"></th><th scope="col" data-i18n="s4.col2"></th><th scope="col" data-i18n="s4.col3"></th></tr></thead>
+        <tbody>
+          <tr><td>Sarah T.</td><td><span class="badge" data-i18n="s4.status1"></span></td><td>CA$50</td></tr>
+          <tr><td>James M.</td><td><span class="badge" data-i18n="s4.status2"></span></td><td>CA$50</td></tr>
+          <tr><td>Priya K.</td><td><span class="badge" data-i18n="s4.status3"></span></td><td>CA$300</td></tr>
+        </tbody>
       </table>
       <div class="dash-stats">
         <div class="dash-stat"><div class="n">3</div><div class="l" data-i18n="s4.stat1"></div></div>
@@ -412,12 +454,12 @@
     <p data-i18n="s5.p"></p>
 
     <div class="calc-card">
-      <label data-i18n="s5.label"></label>
+      <label for="calcLeads" data-i18n="s5.label"></label>
       <div class="calc-value" id="calcLeadsLabel"></div>
       <input type="range" id="calcLeads" min="1" max="20" value="4">
 
       <div class="calc-result">
-        <div class="big" id="calcResult">CA$260</div>
+        <div class="big" id="calcResult" aria-live="polite">CA$260</div>
         <div class="small" data-i18n="s5.resultnote"></div>
       </div>
     </div>
@@ -439,18 +481,19 @@
     <div class="cta-box">
       <h3 data-i18n="s6.ctatitle"></h3>
       <p data-i18n="s6.ctap"></p>
-      <a class="cta-learn-btn" href="https://mvgroupcontracting.com" target="_blank" rel="noopener" data-i18n="s6.ctalearn"></a><br>
+      <a class="cta-learn-btn" href="https://futuremvg.github.io/mv-group-partner/aru-project-explainer-en.html" target="_blank" rel="noopener" data-i18n="s6.ctalearn"></a><br>
       <a class="cta-signup-btn" href="https://portal.mvgroupcontracting.com/partner-signup" target="_blank" rel="noopener" data-i18n="s6.ctabtn"></a>
       <div class="contact-line">✉️ mvgroup.info2023@gmail.com</div>
       <div class="contact-line">📞 +1 647-444-1413</div>
     </div>
   </div>
 
-  <div class="nav-bar">
-    <button class="nav-btn ghost" id="prevBtn" onclick="go(-1)" data-i18n="nav.back"></button>
-    <div class="dots" id="dots"></div>
-    <button class="nav-btn" id="nextBtn" onclick="go(1)"></button>
-  </div>
+  <nav class="nav-bar" id="deckNav" aria-label="Deck navigation">
+    <button class="nav-btn ghost" id="prevBtn" type="button" onclick="go(-1)" data-i18n="nav.back"></button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button class="nav-btn" id="nextBtn" type="button" onclick="go(1)"></button>
+  </nav>
+  <div class="sr-only" id="slideStatus" aria-live="polite"></div>
 </div>
 
 <script>
@@ -459,6 +502,9 @@ const I18N = {
     "nav.back":"Back",
     "nav.next":"Next",
     "nav.restart":"Restart",
+    "nav.label":"Deck navigation",
+    "aria.slide":"Slide",
+    "aria.of":"of",
     "s1.tag":"Referral partnership",
     "s1.h1":"You already know clients who need this. Now you can earn by referring them.",
     "s1.p":"Every time you introduce a client to MV Group and they move forward, you earn a commission — tracked automatically, no spreadsheets, no chasing payments.",
@@ -534,6 +580,9 @@ const I18N = {
     "nav.back":"Voltar",
     "nav.next":"Próximo",
     "nav.restart":"Reiniciar",
+    "nav.label":"Navegação da apresentação",
+    "aria.slide":"Slide",
+    "aria.of":"de",
     "s1.tag":"Parceria de indicação",
     "s1.h1":"Você já conhece clientes prontos pra isso. Agora você pode ganhar por indicar.",
     "s1.p":"Toda vez que você apresenta um cliente pra MV Group e ele avança, você recebe uma comissão — rastreada automaticamente, sem planilha, sem cobrar ninguém.",
@@ -608,14 +657,18 @@ const I18N = {
 };
 
 let lang = 'en';
+const ARU_EXPLAINER_URL = {
+  en: 'https://futuremvg.github.io/mv-group-partner/aru-project-explainer-en.html',
+  pt: 'https://futuremvg.github.io/mv-group-partner/aru-project-explainer-pt.html'
+};
 const total = document.querySelectorAll('.slide').length;
 let current = 1;
 const dotsEl = document.getElementById('dots');
 for(let i=1;i<=total;i++){
-  const d = document.createElement('div');
+  const d = document.createElement('span');
   d.className = 'dot' + (i===1?' active':'');
   d.dataset.i = i;
-  d.onclick = () => { current = i; render(); };
+  d.setAttribute('aria-hidden', 'true');
   dotsEl.appendChild(d);
 }
 
@@ -625,6 +678,15 @@ function applyI18n(){
     if(I18N[lang][key] !== undefined){
       el.textContent = I18N[lang][key];
     }
+  });
+  const learnLink = document.querySelector('.cta-learn-btn');
+  if(learnLink instanceof HTMLAnchorElement){
+    learnLink.href = ARU_EXPLAINER_URL[lang];
+  }
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.getElementById('deckNav').setAttribute('aria-label', I18N[lang]["nav.label"]);
+  document.querySelectorAll('.lang-btn').forEach(button=>{
+    button.setAttribute('aria-pressed', String(button.dataset.lang===lang));
   });
   document.getElementById('nextBtn').textContent = current===total ? I18N[lang]["nav.restart"] : I18N[lang]["nav.next"];
   updateCalc();
@@ -647,6 +709,10 @@ function render(){
   });
   document.getElementById('prevBtn').disabled = current===1;
   document.getElementById('nextBtn').textContent = current===total ? I18N[lang]["nav.restart"] : I18N[lang]["nav.next"];
+  document.getElementById('slideStatus').textContent = `${I18N[lang]["aria.slide"]} ${current} ${I18N[lang]["aria.of"]} ${total}`;
+  if(typeof window !== 'undefined' && typeof window.scrollTo === 'function'){
+    window.scrollTo({top:0,behavior:'auto'});
+  }
 }
 
 function go(dir){
